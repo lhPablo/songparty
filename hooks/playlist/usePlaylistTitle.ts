@@ -26,10 +26,6 @@ export const usePlaylistTitle = () => {
     }
   }, [isEditing]);
 
-  useEffect(() => {
-    setTempName(playlistName);
-  }, [playlistName]);
-
   const handleSave = async () => {
     const trimmed = tempName.trim();
 
@@ -57,7 +53,10 @@ export const usePlaylistTitle = () => {
     }
   };
 
-  const startEditing = () => setIsEditing(true);
+  const startEditing = () => {
+    setTempName(playlistName);
+    setIsEditing(true);
+  };
 
   return {
     playlistName,

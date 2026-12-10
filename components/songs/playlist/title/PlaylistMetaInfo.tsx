@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 
 interface PlaylistMetaInfoProps {
@@ -13,11 +14,12 @@ export const PlaylistMetaInfo = ({
 }: PlaylistMetaInfoProps) => {
   const t = useTranslations("playlist");
   const locale = useLocale();
+  const [now] = useState(() => Date.now());
 
   const remainingDays = Math.max(
     0,
     Math.ceil(
-      (new Date(expiresAt).getTime() - Date.now()) / (1000 * 60 * 60 * 24),
+      (new Date(expiresAt).getTime() - now) / (1000 * 60 * 60 * 24),
     ),
   );
 
